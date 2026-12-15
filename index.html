@@ -19,7 +19,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#1f2937}
 .stat{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:12px}
 .value{font-size:28px;font-weight:700;color:#f8fafc;line-height:1}
 .label{font-size:12px;color:#94a3b8;margin-top:6px}
-#search,#moaSearch{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#111827;color:#fff;margin:8px 0 10px}
+#search,#moaSearch,#carrierSearch{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#111827;color:#fff;margin:8px 0 10px}
 .place-search{background:#111827;border:1px solid #334155;border-radius:10px;padding:10px 11px;margin:12px 0 14px}
 .place-search-row{display:flex;gap:7px}.place-search-row input{flex:1;min-width:0;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff}
 #placeResults{margin-top:9px}.nearest-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;background:#0f172a;margin-top:5px;font-size:12px}.nearest-item button{margin-left:auto;padding:5px 8px}.nearest-type{font-size:10px;font-weight:700;padding:2px 5px;border-radius:4px;background:#334155;color:#e2e8f0}.nearest-distance{color:#93c5fd;font-weight:700;white-space:nowrap}
@@ -85,6 +85,7 @@ dialog{width:min(680px,94vw);max-height:90vh;overflow-y:auto}dialog input:not([t
 .entity-choice{display:flex;align-items:center;gap:8px;flex:1;cursor:pointer;min-width:0}.entity-choice input{flex:0 0 auto}.owner-toggle{background:none;text-align:left;flex:1;padding:0;font-size:13px;font-weight:bold}.entity-note{white-space:pre-wrap;overflow-wrap:anywhere}
 dialog{width:min(680px,94vw);max-height:90vh;overflow-y:auto}dialog input:not([type=checkbox]):not([type=color]),dialog textarea{width:100%;padding:9px;border-radius:6px;border:1px solid #64748b;background:#f8fafc;color:#111827}dialog textarea{min-height:90px;resize:vertical}dialog input[type=color]{width:80px;height:38px}.relation-list{max-height:280px;overflow:auto;border:1px solid #475569;border-radius:7px;margin-top:8px;padding:8px}.relation-row{padding:8px;border-bottom:1px solid #334155}.relation-row label{display:flex;align-items:center;gap:8px;margin:0 0 6px}.relation-row[hidden]{display:none}.relation-row input:disabled{opacity:.4}dialog h3{font-size:15px;margin-top:20px}
 .moa-owner-block .dot{border-radius:2px}.moa-owner-block{margin-top:5px}#developerBox{margin-top:24px;border-color:#475569}#developerBox>summary{color:#94a3b8}
+.carrier-choice{display:flex;align-items:center;gap:7px;flex:1;cursor:pointer;min-width:0}.carrier-choice input{flex:0 0 auto}.carrier-choice .owner-name{overflow-wrap:anywhere}.carrier-expand{background:none;padding:3px;color:#94a3b8}.carrier-relation{background:#0f172a;border:1px solid #334155;padding:9px;border-radius:7px;margin:6px 0;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.carrier-origin{font-weight:bold}.carrier-relation .actions{margin:8px 0 0}.carrier-block .ols-list{padding:0 8px 8px}
 </style>
 </head>
 <body>
@@ -143,6 +144,15 @@ dialog{width:min(680px,94vw);max-height:90vh;overflow-y:auto}dialog input:not([t
   <div id="legend"></div>
 
   </div></details>
+  <details class="moa-section" id="carrierSection"><summary>Transportörer</summary><div class="moa-content">
+    <div class="stat-grid"><div class="stat"><div class="value" id="carrierTotalCount"></div><div class="label">Transportörer</div></div><div class="stat"><div class="value" id="carrierRouteCount"></div><div class="label">Sträckor totalt</div></div></div>
+    <label for="carrierSearch" class="map-summary">Sök transportör, OLS, MOA eller logistiker</label>
+    <input id="carrierSearch" type="search" placeholder="T.ex. M4, OLS-ID eller namn…">
+    <button id="clearCarriers" type="button" class="secondary">Rensa transportörval</button>
+    <p id="carrierSelectionSummary" class="map-summary" aria-live="polite"></p>
+    <div id="carrierList"></div>
+    <p class="map-summary">Kryssa i en transportör för att visa alla dess sträckor. Fäll ut med pilen för att se från-OLS, till-MOA och ansvariga. Flera transportörer kan väljas. Sträckans egen transportör gäller i första hand, annars OLS-transportören.</p>
+  </div></details>
   <div class="hint">Fäll ut en ansvarig och välj enstaka OLS eller <strong>Markera alla</strong>. Byt mellan karta och satellit via lagerknappen uppe till höger.</div>
 <details class="moa-section"><summary>Mina ändringar</summary><div class="moa-content">
  <p class="map-summary">Spara skapar ett lokalt utkast. Publicera till GitHub gör dataändringarna gemensamma. Färger delas aldrig. En ny sidöppning hämtar den gemensamma versionen; sparade utkast återupptas bara när du väljer det.</p>
@@ -152,7 +162,7 @@ dialog{width:min(680px,94vw);max-height:90vh;overflow-y:auto}dialog input:not([t
  <label class="filter-option">Importera säkerhetskopia <input id="importPrefs" type="file" accept=".json,application/json"></label>
  <p id="saveStatus" class="map-summary" role="status"></p>
  </div></details>
-<details class="moa-section" id="developerBox"><summary>Utvecklarverktyg / GitHub</summary><p class="map-summary">Gränssnittsversion 2026-11-03.1</p><div class="moa-content">
+<details class="moa-section" id="developerBox"><summary>Utvecklarverktyg / GitHub</summary><p class="map-summary">Gränssnittsversion 2026-12-15.1</p><div class="moa-content">
  <strong>Gemensam karta via GitHub</strong>
  <p id="publishState" class="map-summary" role="status">Hämtar gemensam version…</p>
  <div class="actions"><button id="publishBtn" disabled>Publicera till GitHub</button><button id="refreshShared" class="secondary">Hämta gemensam version</button></div>
@@ -247,7 +257,7 @@ function removedEntity(source,type,id){
  else{next.moa=next.moa.filter(x=>x.id!==id);next.routes=next.routes.filter(r=>r.moa_id!==id);}
  return validateState(next);
 }
-function routeCarrier(s,r){return r.carrier||s.ols.find(x=>x.ols_id===r.ols_id)?.transportor||'';}
+function routeCarrier(s,r){return String(r.carrier||'').trim()||String(s.ols.find(x=>x.ols_id===r.ols_id)?.transportor||'').trim();}
 
 // Fixed repository and path: credentials are sent only to api.github.com.
 const GH={owner:'Nickeh1',repo:'OLS-karta',branch:'main',path:'shared_data.json'};
@@ -341,7 +351,7 @@ async function publishShared(token){
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function button(text,fn,cls='secondary'){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;}
-let selectedIds=new Set(),selectedMoa=new Set(),searchTerm='',openOwners=new Set(),openMoaOwners=new Set(),editing=null;
+let selectedIds=new Set(),selectedMoa=new Set(),selectedCarriers=new Set(),searchTerm='',openOwners=new Set(),openMoaOwners=new Set(),openCarrierGroups=new Set(),editing=null;
 const map=L.map('map',{zoomSnap:.25,zoomDelta:.25}).setView([62.2,16.4],5);
 const standardMap=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 const satelliteMap=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
@@ -403,7 +413,7 @@ function choose(type,id,checked){
  const set=type==='ols'?selectedIds:selectedMoa;checked?set.add(id):set.delete(id);
  renderMenus();redraw(false);if(checked){const x=type==='ols'?ols(id):moa(id);if(x)centerOn(x);}
 }
-function focus(type,id){selectedIds.clear();selectedMoa.clear();clearSearch();choose(type,id,true);}
+function focus(type,id){selectedCarriers.clear();selectedIds.clear();selectedMoa.clear();clearSearch();choose(type,id,true);}
 function renderOwners(){
  const legend=$('legend');legend.replaceChildren();let count=0;
  const groups=new Map();state.ols.forEach(x=>{if(!groups.has(x.ansvar))groups.set(x.ansvar,[]);groups.get(x.ansvar).push(x);});
@@ -448,7 +458,70 @@ function renderMoaList(){
   });block.append(head,actions,groupList);list.append(block);
  });
 }
-function renderMenus(){renderOwners();renderMoaList();}
+function carrierIdentity(value){
+ const name=String(value||'').trim().replace(/\s+/g,' ');
+ if(!name)return {key:'__none',name:'Ej angiven transportör'};
+ const plain=name.toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim();
+ if(/^m\s*4(?:\s+gruppen)?(?:\s+(?:ab|aktiebolag))?$/.test(plain))return {key:'m4',name:'M4 gruppen'};
+ return {key:name.toLocaleLowerCase('sv-SE'),name};
+}
+function carrierKey(r){return carrierIdentity(routeCarrier(state,r)).key;}
+function carrierGroups(){
+ const groups=new Map(),routeOrigins=new Set(state.routes.map(r=>r.ols_id));
+ function group(value){const identity=carrierIdentity(value);if(!groups.has(identity.key))groups.set(identity.key,{...identity,routes:[],unlinked:[],aliases:new Set()});const g=groups.get(identity.key);if(String(value||'').trim())g.aliases.add(String(value).trim());return g;}
+ state.routes.forEach(r=>group(routeCarrier(state,r)).routes.push(r));
+ state.ols.filter(x=>!routeOrigins.has(x.ols_id)).forEach(x=>group(x.transportor).unlinked.push(x));
+ return groups;
+}
+function carrierMatches(r){return !selectedCarriers.size||selectedCarriers.has(carrierKey(r));}
+function unlinkedCarrierMatches(x){return !state.routes.some(r=>r.ols_id===x.ols_id)&&selectedCarriers.has(carrierIdentity(x.transportor).key);}
+function showCarrierLayers(){
+ $('showOls').checked=true;$('showMoa').checked=true;$('showRoutes').checked=true;$('showRoutesMoa').checked=true;
+}
+function chooseCarrier(key,checked){
+ if(checked){selectedCarriers.add(key);selectedIds.clear();selectedMoa.clear();clearSearch();showCarrierLayers();}else selectedCarriers.delete(key);
+ renderMenus();redraw(true);
+}
+function focusCarrierRoute(key,r){
+ selectedCarriers.clear();selectedCarriers.add(key);selectedIds.clear();selectedIds.add(r.ols_id);selectedMoa.clear();selectedMoa.add(r.moa_id);clearSearch();showCarrierLayers();renderMenus();redraw(true);
+}
+function renderCarrierList(){
+ const groups=carrierGroups(),q=$('carrierSearch').value.trim().toLocaleLowerCase('sv-SE');
+ for(const key of selectedCarriers)if(!groups.has(key))selectedCarriers.delete(key);
+ $('carrierTotalCount').textContent=[...groups.keys()].filter(k=>k!=='__none').length;
+ $('carrierRouteCount').textContent=state.routes.length;
+ const list=$('carrierList');list.replaceChildren();let visible=0;
+ [...groups.values()].sort((a,b)=>a.key==='__none'?1:b.key==='__none'?-1:a.name.localeCompare(b.name,'sv')).forEach(g=>{
+  const searchGroup=`${g.name} ${[...g.aliases].join(' ')}`.toLocaleLowerCase('sv-SE');
+  const fullMatch=!q||searchGroup.includes(q);
+  const searchRoute=r=>{const x=ols(r.ols_id),m=moa(r.moa_id);return `${x.ols_id} ${x.station} ${x.ort||''} ${x.ansvar} ${m.id} ${m.name} ${m.ort||''} ${m.ansvar} ${routeCarrier(state,r)}`.toLocaleLowerCase('sv-SE').includes(q);};
+  const routeRows=fullMatch?g.routes:g.routes.filter(searchRoute);
+  const unlinked=fullMatch?g.unlinked:g.unlinked.filter(x=>`${x.ols_id} ${x.station} ${x.ansvar} ${x.ort||''}`.toLocaleLowerCase('sv-SE').includes(q));
+  if(!fullMatch&&!routeRows.length&&!unlinked.length)return;visible++;
+  const block=el('div',undefined,'owner-block carrier-block'),head=el('div',undefined,'owner-head');block.dataset.carrier=g.key;
+  const opened=openCarrierGroups.has(g.key)||!!q;block.classList.toggle('open',opened);
+  const label=el('label',undefined,'carrier-choice'),check=el('input');check.type='checkbox';check.checked=selectedCarriers.has(g.key);check.setAttribute('aria-label','Visa transportör '+g.name);check.onchange=()=>chooseCarrier(g.key,check.checked);
+  label.append(check,el('span',g.name,'owner-name'));
+  const toggle=button(opened?'▼':'▶',()=>{openCarrierGroups.has(g.key)?openCarrierGroups.delete(g.key):openCarrierGroups.add(g.key);renderCarrierList();},'carrier-expand');toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label','Visa relationer för '+g.name);
+  head.append(toggle,label,el('span',g.routes.length+' str.','owner-count'));
+  const relations=el('div',undefined,'ols-list');
+  const originIds=new Set([...g.routes.map(r=>r.ols_id),...g.unlinked.map(x=>x.ols_id)]),targetIds=new Set(g.routes.map(r=>r.moa_id));
+  relations.append(el('p',`${originIds.size} OLS · ${targetIds.size} MOA · ${g.routes.length} sträckor`,'map-summary'));
+  if(g.aliases.size>1)relations.append(el('p','Namn i underlaget: '+[...g.aliases].join(' / '),'map-summary'));
+  routeRows.slice().sort((a,b)=>ols(a.ols_id).station.localeCompare(ols(b.ols_id).station,'sv')||moa(a.moa_id).name.localeCompare(moa(b.moa_id).name,'sv')).forEach(r=>{
+   const x=ols(r.ols_id),m=moa(r.moa_id),row=el('div',undefined,'carrier-relation');
+   row.append(el('div',`OLS ${x.ols_id} · ${x.station}`,'carrier-origin'),el('div',`→ MOA ${m.id} · ${m.name}`),el('div',`Logistiker OLS: ${x.ansvar||'Okänd'}`,'map-summary'),el('div',`MOA-ansvarig: ${m.ansvar||'Okänd'}`,'map-summary'));
+   const actions=el('div',undefined,'actions');actions.append(button('Visa sträckan',()=>focusCarrierRoute(g.key,r)),button('Redigera',()=>openEntityEditor('ols',x.ols_id)));row.append(actions);relations.append(row);
+  });
+  if(unlinked.length){relations.append(el('p','OLS utan MOA-koppling','map-summary'));sorted(unlinked,'station').forEach(x=>{const row=el('div',undefined,'carrier-relation');row.append(el('div',`OLS ${x.ols_id} · ${x.station}`),el('div',`Logistiker OLS: ${x.ansvar||'Okänd'}`,'map-summary'),button('Visa OLS',()=>{selectedCarriers.clear();selectedCarriers.add(g.key);selectedIds.clear();selectedIds.add(x.ols_id);selectedMoa.clear();clearSearch();showCarrierLayers();renderMenus();redraw(false);centerOn(x);}));relations.append(row);});}
+  block.append(head,relations);list.append(block);
+ });
+ if(!visible)list.append(el('p','Inga transportörer eller relationer matchar sökningen.','map-summary'));
+}
+$('carrierSearch').oninput=renderCarrierList;
+$('clearCarriers').onclick=()=>{selectedCarriers.clear();$('carrierSearch').value='';renderMenus();redraw(true);};
+
+function renderMenus(){renderOwners();renderMoaList();renderCarrierList();}
 function popupRow(content,label,value){const p=el('div',undefined,'popup-row');p.append(el('span',label,'popup-label'),el('span',value||'–','popup-value'));content.append(p);}
 function entityPopup(type,x){
  const isOls=type==='ols',id=isOls?x.ols_id:x.id,content=el('div');content.append(el('div',`${type.toUpperCase()} ${id} – ${isOls?x.station:x.name}`,'popup-title'));
@@ -465,12 +538,12 @@ function entityPopup(type,x){
 }
 function redraw(autoFit=false){
  markerLayer.clearLayers();markers.clear();const vis=[];
- const routes=state.routes.filter(r=>(!selectedIds.size||selectedIds.has(r.ols_id))&&(!selectedMoa.size||selectedMoa.has(r.moa_id))&&matches(ols(r.ols_id)));
+ const routes=state.routes.filter(r=>(!selectedIds.size||selectedIds.has(r.ols_id))&&(!selectedMoa.size||selectedMoa.has(r.moa_id))&&matches(ols(r.ols_id))&&carrierMatches(r));
  const connected=new Set(routes.map(r=>r.ols_id));
- const shown=state.ols.filter(x=>(!selectedIds.size||selectedIds.has(x.ols_id))&&matches(x)&&(!selectedMoa.size||connected.has(x.ols_id)));
+ const shown=state.ols.filter(x=>(!selectedIds.size||selectedIds.has(x.ols_id))&&matches(x)&&(!selectedMoa.size||connected.has(x.ols_id))&&(!selectedCarriers.size||connected.has(x.ols_id)||unlinkedCarrierMatches(x)));
  const ids=new Set(shown.map(x=>x.ols_id)),active=routes.filter(r=>ids.has(r.ols_id)),targets=new Set(active.map(r=>r.moa_id));
- if($('showRoutes').checked&&(selectedIds.size||selectedMoa.size))active.forEach(r=>{
-  const x=ols(r.ols_id),m=moa(r.moa_id),content=el('div',`OLS ${x.ols_id} – ${x.station} → MOA ${m.id} – ${m.name}`);popupRow(content,'Transportör',routeCarrier(state,r));content.append(button('Redigera sträcka',()=>openEntityEditor('ols',x.ols_id)));
+ if($('showRoutes').checked&&(selectedIds.size||selectedMoa.size||selectedCarriers.size))active.forEach(r=>{
+  const x=ols(r.ols_id),m=moa(r.moa_id),content=el('div',`OLS ${x.ols_id} – ${x.station} → MOA ${m.id} – ${m.name}`);popupRow(content,'Transportör',routeCarrier(state,r));popupRow(content,'Logistiker OLS',x.ansvar);popupRow(content,'MOA-ansvarig',m.ansvar);content.append(button('Redigera sträcka',()=>openEntityEditor('ols',x.ols_id)));
   L.polyline([[x.lat,x.lon],[m.lat,m.lon]],{color:moaOwnerColor(m.ansvar),weight:3,opacity:.8}).bindPopup(content).addTo(markerLayer);vis.push([m.lat,m.lon]);
  });
  if($('showOls').checked)shown.forEach(x=>{
@@ -479,12 +552,13 @@ function redraw(autoFit=false){
   marker.on('click',()=>{focus('ols',x.ols_id);markers.get('ols:'+x.ols_id)?.openPopup();});vis.push([x.lat,x.lon]);
  });
  if($('showMoa').checked)state.moa.forEach(m=>{
-  if((selectedIds.size||selectedMoa.size||searchTerm)&&!targets.has(m.id)&&!selectedMoa.has(m.id))return;
+  if((selectedIds.size||selectedMoa.size||selectedCarriers.size||searchTerm)&&!targets.has(m.id)&&!selectedMoa.has(m.id))return;
   const marker=L.marker([m.lat,m.lon],{icon:L.divIcon({className:'',html:`<div style="width:20px;height:20px;background:${moaOwnerColor(m.ansvar)};border:3px solid white;box-shadow:0 1px 6px #333"></div>`,iconSize:[20,20],iconAnchor:[10,10]})}).bindPopup(entityPopup('moa',m)).addTo(markerLayer);
   markers.set('moa:'+m.id,marker);
   marker.on('click',()=>{focus('moa',m.id);markers.get('moa:'+m.id)?.openPopup();});vis.push([m.lat,m.lon]);
  });
- $('routeSummary').textContent=`${shown.length} OLS · ${targets.size} kopplade MOA · ${active.length} sträckor i urvalet. `+(!(selectedIds.size||selectedMoa.size)?'Välj OLS eller MOA för att rita sträckor.':'');
+ $('routeSummary').textContent=`${shown.length} OLS · ${targets.size} kopplade MOA · ${active.length} sträckor i urvalet. `+(!(selectedIds.size||selectedMoa.size||selectedCarriers.size)?'Välj OLS, MOA eller transportör för att rita sträckor.':'');
+ $('carrierSelectionSummary').textContent=selectedCarriers.size?`${selectedCarriers.size} valda transportörer · ${shown.length} OLS · ${targets.size} MOA · ${active.length} sträckor i karturvalet.`:'Ingen transportör vald. Kryssa i en transportör för att visa sträckorna.';
  if(autoFit&&vis.length)map.fitBounds(vis,{padding:[30,30],maxZoom:12});
 }
 function commit(next){
@@ -581,11 +655,11 @@ $('showRoutes').onchange=e=>setRoutesVisible(e.target.checked);
 $('showRoutesMoa').onchange=e=>setRoutesVisible(e.target.checked);$('moaSearch').oninput=renderMoaList;
 $('clearMoa').onclick=()=>{selectedMoa.clear();renderMenus();redraw(false);};
 $('clearSelectionBtn').onclick=()=>{selectedIds.clear();renderMenus();redraw(false);};
-$('showAllBtn').onclick=()=>{selectedIds.clear();selectedMoa.clear();clearSearch();clearPlaceSearch();$('placeSearch').value='';$('moaSearch').value='';renderMenus();redraw(true);};
+$('showAllBtn').onclick=()=>{selectedCarriers.clear();$('carrierSearch').value='';selectedIds.clear();selectedMoa.clear();clearSearch();clearPlaceSearch();$('placeSearch').value='';$('moaSearch').value='';renderMenus();redraw(true);};
 $('fitBtn').onclick=()=>redraw(true);
 $('placeSearchBtn').onclick=searchPlace;
 $('placeSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchPlace();}});
-$('search').oninput=e=>{searchTerm=e.target.value.trim().toLowerCase();selectedIds.clear();selectedMoa.clear();renderMenus();redraw(true);};
+$('search').oninput=e=>{searchTerm=e.target.value.trim().toLowerCase();selectedCarriers.clear();selectedIds.clear();selectedMoa.clear();renderMenus();redraw(true);};
 $('saveStatus').textContent=loadMessage||'Redigera, spara utkast och välj sedan Publicera till GitHub. Färger sparas endast för dig.';
 renderMenus();redraw(true);
 
@@ -622,3 +696,4 @@ loadShared();
 </script>
 </body>
 </html>
+
