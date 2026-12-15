@@ -2211,6 +2211,20 @@
       "kommun": "Kiruna",
       "lan": "Norrbottens län",
       "postnummer": "981 37"
+    },
+    {
+      "ols_id": "4325",
+      "station": "OLS Karlslund",
+      "ansvar": "Niklas Gyllenstierna",
+      "transportor": "m4 gruppen AB",
+      "note": "",
+      "lat": 60.175288,
+      "lon": 16.178697,
+      "ort": "Avesta",
+      "kommun": "Avesta",
+      "lan": "Dalarnas län",
+      "postnummer": "77492",
+      "address": "Ingevallsbo 5:1"
     }
   ],
   "moa": [
@@ -3131,6 +3145,11 @@
     },
     {
       "ols_id": "4055",
+      "moa_id": "6021",
+      "carrier": ""
+    },
+    {
+      "ols_id": "4325",
       "moa_id": "6021",
       "carrier": ""
     }
