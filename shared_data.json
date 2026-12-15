@@ -2229,7 +2229,7 @@
     {
       "ols_id": "4330",
       "station": "OLS Stena Oskarshamn",
-      "ansvar": "Emelie Sundlin",
+      "ansvar": "Catharina Andersson",
       "transportor": "Move2Green",
       "note": "ÅVC: Nej",
       "lat": 57.25004,
@@ -3235,11 +3235,6 @@
       "carrier": ""
     },
     {
-      "ols_id": "4330",
-      "moa_id": "6027",
-      "carrier": ""
-    },
-    {
       "ols_id": "4329",
       "moa_id": "6011",
       "carrier": ""
@@ -3258,7 +3253,11 @@
       "ols_id": "4326",
       "moa_id": "6040",
       "carrier": ""
+    },
+    {
+      "ols_id": "4330",
+      "moa_id": "6027",
+      "carrier": ""
     }
   ]
 }
-
