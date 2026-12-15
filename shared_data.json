@@ -2225,6 +2225,76 @@
       "lan": "Dalarnas län",
       "postnummer": "77492",
       "address": "Ingevallsbo 5:1"
+    },
+    {
+      "ols_id": "4330",
+      "station": "OLS Stena Oskarshamn",
+      "ansvar": "Emelie Sundlin",
+      "transportor": "Move2Green",
+      "note": "ÅVC: Nej",
+      "lat": 57.25004,
+      "lon": 16.43363,
+      "ort": "Oskarshamn",
+      "kommun": "Oskarshamn",
+      "lan": "Kalmar län",
+      "postnummer": "572 36",
+      "address": "Gyllings väg 2"
+    },
+    {
+      "ols_id": "4329",
+      "station": "Toverums Omlastningsstation",
+      "ansvar": "Niklas Gyllenstierna",
+      "transportor": "m4 gruppen Aktiebolag",
+      "note": "SGÅ-ID: 600272\nÅVC: Nej",
+      "lat": 58.1765,
+      "lon": 16.56002,
+      "ort": "Valdemarsvik",
+      "kommun": "Valdemarsvik",
+      "lan": "Östergötlands län",
+      "postnummer": "615 94",
+      "address": "Toverums Avfallsanläggning 1"
+    },
+    {
+      "ols_id": "4328",
+      "station": "Sälen Omlastningshus",
+      "ansvar": "Niklas Gyllenstierna",
+      "transportor": "m4 gruppen Aktiebolag",
+      "note": "SGÅ-ID: 600271\nÅVC: Ja",
+      "lat": 61.167417,
+      "lon": 13.208417,
+      "ort": "Sälen",
+      "kommun": "Malung-Sälen",
+      "lan": "Dalarnas län",
+      "postnummer": "780 91",
+      "address": "Fjällskölsvägen 9"
+    },
+    {
+      "ols_id": "4327",
+      "station": "OLS Pajala",
+      "ansvar": "Emelie Sundlin",
+      "transportor": "ACX Logistics AB",
+      "note": "ÅVC: Nej",
+      "lat": 67.216944,
+      "lon": 23.407,
+      "ort": "Pajala",
+      "kommun": "Pajala",
+      "lan": "Norrbottens län",
+      "postnummer": "984 31",
+      "address": "Norra industriområdet"
+    },
+    {
+      "ols_id": "4326",
+      "station": "Kumla Omlastningsstation",
+      "ansvar": "Niklas Gyllenstierna",
+      "transportor": "m4 gruppen Aktiebolag",
+      "note": "SGÅ-ID: 600270\nÅVC: Nej",
+      "lat": 59.121373,
+      "lon": 15.269076,
+      "ort": "Kumla",
+      "kommun": "Kumla",
+      "lan": "Örebro län",
+      "postnummer": "692 75",
+      "address": "Mexivägen 5c"
     }
   ],
   "moa": [
@@ -2590,6 +2660,17 @@
       "lon": 15.154086,
       "ort": "Örebro",
       "kommun": "Örebro"
+    },
+    {
+      "id": "6005",
+      "name": "Miljö & Teknik i Kangos",
+      "ansvar": "Peter Schultz",
+      "address": "Moråsvägen 2",
+      "note": "",
+      "lat": 65.836563,
+      "lon": 21.725607,
+      "ort": "Boden",
+      "kommun": "Boden"
     }
   ],
   "routes": [
@@ -3152,6 +3233,32 @@
       "ols_id": "4037",
       "moa_id": "6028",
       "carrier": ""
+    },
+    {
+      "ols_id": "4330",
+      "moa_id": "6027",
+      "carrier": ""
+    },
+    {
+      "ols_id": "4329",
+      "moa_id": "6011",
+      "carrier": ""
+    },
+    {
+      "ols_id": "4328",
+      "moa_id": "6008",
+      "carrier": ""
+    },
+    {
+      "ols_id": "4327",
+      "moa_id": "6005",
+      "carrier": ""
+    },
+    {
+      "ols_id": "4326",
+      "moa_id": "6040",
+      "carrier": ""
     }
   ]
 }
+
