@@ -1071,7 +1071,7 @@
     {
       "ols_id": "4244",
       "station": "OLS Linköping",
-      "ansvar": "Mattias Andersson",
+      "ansvar": "Niklas Gyllenstierna",
       "transportor": "Stena Recycling AB",
       "note": "",
       "lat": 58.43581,
@@ -3160,11 +3160,6 @@
       "carrier": ""
     },
     {
-      "ols_id": "4244",
-      "moa_id": "6030",
-      "carrier": ""
-    },
-    {
       "ols_id": "4055",
       "moa_id": "6021",
       "carrier": ""
@@ -3257,6 +3252,11 @@
     {
       "ols_id": "4330",
       "moa_id": "6027",
+      "carrier": ""
+    },
+    {
+      "ols_id": "4244",
+      "moa_id": "6030",
       "carrier": ""
     }
   ]
