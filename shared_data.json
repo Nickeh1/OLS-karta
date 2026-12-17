@@ -2295,6 +2295,15 @@
       "lan": "Örebro län",
       "postnummer": "692 75",
       "address": "Mexivägen 5c"
+    },
+    {
+      "ols_id": "test2",
+      "station": "test 2",
+      "lat": 59.11688079081565,
+      "lon": 15.20048969374599,
+      "transportor": "m4",
+      "ansvar": "Okänd",
+      "note": ""
     }
   ],
   "moa": [
@@ -3258,6 +3267,11 @@
       "ols_id": "4244",
       "moa_id": "6030",
       "carrier": ""
+    },
+    {
+      "ols_id": "test2",
+      "moa_id": "6002",
+      "carrier": "m4"
     }
   ]
 }
