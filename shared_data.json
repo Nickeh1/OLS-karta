@@ -2671,6 +2671,94 @@
       "lon": 21.725607,
       "ort": "Boden",
       "kommun": "Boden"
+    },
+    {
+      "id": "6012",
+      "name": "Ragn-Sells Recycling AB, Gotland",
+      "ansvar": "Diana Lundholm",
+      "address": "Österbygatan 7",
+      "note": "Adress: Österbygatan 7, 621 41 Visby\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: STÄNGT\nIntern OLS-ID: 4017",
+      "lat": 57.63546,
+      "lon": 18.344835,
+      "ort": "Visby",
+      "kommun": "Gotland"
+    },
+    {
+      "id": "6013",
+      "name": "Prezero Recycling AB, Forsbacka",
+      "ansvar": "Peter Schultz",
+      "address": "Stentorpsvägen 100",
+      "note": "Adress: Stentorpsvägen 100, 818 41 Gävle\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4019",
+      "lat": 60.639814,
+      "lon": 16.879448,
+      "ort": "Gävle",
+      "kommun": "Gävle"
+    },
+    {
+      "id": "6022",
+      "name": "Stena Recycling AB, Borås",
+      "ansvar": "Diana Lundholm",
+      "address": "Södra Däckvägen 1",
+      "note": "Adress: Södra Däckvägen 1, 506 49 Borås\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4168",
+      "lat": 57.751141,
+      "lon": 12.95474,
+      "ort": "Borås",
+      "kommun": "Borås"
+    },
+    {
+      "id": "6024",
+      "name": "Stena Recycling AB, Tingstad",
+      "ansvar": "Diana Lundholm",
+      "address": "Salsmästaregatan 18-22",
+      "note": "Adress: Salsmästaregatan 18-22, 422 46 Hisings Backa\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4211",
+      "lat": 57.725681,
+      "lon": 11.986855,
+      "ort": "Hisings Backa",
+      "kommun": "Göteborg"
+    },
+    {
+      "id": "6025",
+      "name": "Carl F",
+      "ansvar": "Diana Lundholm",
+      "address": "Blidögatan 3-5",
+      "note": "Adress: Blidögatan 3-5, 211 24 Malmö\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4209",
+      "lat": 55.625633,
+      "lon": 13.025131,
+      "ort": "Malmö",
+      "kommun": "Malmö"
+    },
+    {
+      "id": "6033",
+      "name": "Stena Recycling AB, Ringön",
+      "ansvar": "Diana Lundholm",
+      "address": "Stenkolsgatan 7",
+      "note": "Adress: Stenkolsgatan 7, 417 07 Göteborg\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4192",
+      "lat": 57.720272,
+      "lon": 11.969153,
+      "ort": "Göteborg",
+      "kommun": "Göteborg"
+    },
+    {
+      "id": "6036",
+      "name": "Stena Recycling AB, Timrå",
+      "ansvar": "Peter Schultz",
+      "address": "Svetsarvägen 8",
+      "note": "Adress: Svetsarvägen 8, 861 36 Timrå\nVardagar: Öppettider MOA är 7–16 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4096",
+      "lat": 62.5039,
+      "lon": 17.31463,
+      "ort": "Timrå",
+      "kommun": "Timrå"
+    },
+    {
+      "id": "6037",
+      "name": "Stena Recycling AB, Tomelilla",
+      "ansvar": "Peter Schultz",
+      "address": "Industrigatan 3",
+      "note": "Adress: Industrigatan 3, 273 35 Tomelilla\nVardagar: Öppettider är 7–16 med frukoststängt 09:00–09:30 och lunchstängt 12:00–12:30 vardagar. Vid hämtning av material ska transportör ha kommit till MOA senast 15.\nHelger: Ej angivet i underlaget\nIntern OLS-ID: 4145",
+      "lat": 55.552712,
+      "lon": 13.949925,
+      "ort": "Tomelilla",
+      "kommun": "Tomelilla"
     }
   ],
   "routes": [
